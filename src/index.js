@@ -12,11 +12,13 @@ require('dns').setServers(['8.8.8.8', '1.1.1.1'])
 const app = express()
 
 const corsOptions = {
-    origin: ['https://fullstack-batch-5-fe.vercel.app', 'http://localhost:5173'],
+    origin: ['https://digital-yata-yat-fe.vercel.app', 'http://localhost:5173'],
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true
 };
+
+
 
 
 app.use(cors(corsOptions));
