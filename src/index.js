@@ -11,8 +11,18 @@ require('dns').setServers(['8.8.8.8', '1.1.1.1'])
 
 const app = express()
 
+const allowedOrigins = [
+    'https://digital-yata-yat-fe.vercel.app',
+    'http://localhost:5173'
+]
+
 const corsOptions = {
-    origin: ['https://digital-yata-yat-fe.vercel.app', 'http://localhost:5173'],
+    origin: (origin, callback) => {
+        const ok = !origin
+            || allowedOrigins.includes(origin)
+            || /^https:\/\/digital-yata-yat-[a-z0-9-]+\.vercel\.app$/.test(origin)
+        callback(null, ok)
+    },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true
