@@ -49,3 +49,4 @@ The sample operators are made-up names. Replace them with real operators from th
 `vercel.json` allows the frontend origin `https://fullstack-batch-5-fe.vercel.app`.
 Change it there and in the `corsOptions` list in `src/index.js` to your real frontend address.
 # Digital-YataYat-BE
+# Digital-YataYat-BE
